@@ -1,4 +1,4 @@
-const CACHE='on-call-payroll-v3';
+const CACHE='on-call-payroll-v4';
 const ASSETS=['./','index.html','styles.css','app.js','manifest.webmanifest','icons/icon.svg','per-diem.html','per-diem.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('on-call-payroll-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
