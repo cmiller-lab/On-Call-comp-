@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102A43">
+<title>International Per Diem | CES Payroll</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="styles.css">
+<style>.payroll-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#fff;border:1px solid #dfe7ee;border-radius:13px;margin:5px 0 14px}.payroll-tabs a{display:block;padding:12px 5px;text-align:center;border-radius:9px;font-size:.82rem;font-weight:800;color:#102a43;text-decoration:none}.payroll-tabs a[aria-current="page"]{background:#102a43;color:#fff}.payroll-tabs a:focus-visible{outline:3px solid #1677ff}
+.perdiem .tech-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.perdiem .tech-btn{text-align:left;padding:12px 10px;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.85rem}.tech-btn small{display:block;color:var(--muted);font-size:.68rem;margin-top:4px}.tech-btn[aria-checked=true] small{color:#b9cadd}.tech-btn b{font-size:.72rem;white-space:nowrap}.perdiem .day-card{min-height:92px}.perdiem .day-card[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue-soft);padding:7px 2px 6px}.perdiem .day-card[aria-pressed=true] .day-tech{color:var(--blue)}.perdiem .day-tech{color:var(--muted);margin-top:7px}.perdiem .day-rate{font-size:.68rem}.perdiem .day-number{font-size:1.15rem}.quick,.selected{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.selected{font-size:.83rem;font-weight:750;margin:0 0 10px;color:var(--navy)}.selected span:last-child{color:var(--blue)}.perdiem .hint{text-align:left;line-height:1.5}.perdiem textarea{min-height:132px}.perdiem .nav-btn:disabled{opacity:.35;cursor:default}.perdiem .grand-total small{display:block;margin-top:4px;font-weight:500}.notice{text-align:center;color:var(--muted);font-size:.72rem;line-height:1.5}.perdiem button:focus-visible{outline:3px solid #74adff;outline-offset:2px}@media(max-width:350px){.perdiem .tech-picker{grid-template-columns:1fr}}
+</style>
+</head><body class="perdiem">
+<header class="app-header"><div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>International Per Diem</h1><p>Weekly travel payroll</p></div></div></header>
+<main>
+<nav class="payroll-tabs" aria-label="Payroll calculator"><a href="index.html">On-Call</a><a href="per-diem.html" aria-current="page">International Per Diem</a></nav>
+<section class="week-bar" aria-label="Payroll period"><button class="nav-btn" id="prev" aria-label="Previous week">‹</button><div class="week-title"><span>PAY PERIOD · SUN–SAT</span><strong id="range"></strong></div><button class="nav-btn" id="next" aria-label="Next week">›</button></section>
+<section class="panel"><div class="section-heading"><div><span class="step">1</span><h2>Choose technician</h2></div><button class="text-btn" id="clearWeek">Clear week</button></div><div class="tech-picker" id="techs" role="radiogroup" aria-label="Active international technician"></div><p class="hint">Select a technician, then choose each qualifying overnight date. Each technician has independent selections.</p></section>
+<section class="panel"><div class="section-heading"><div><span class="step">2</span><h2>Select travel nights</h2></div><span class="coverage">$200 / night</span></div><div class="selected"><span id="activeName"></span><span id="activeTotal"></span></div><div class="days-grid" id="days"></div><div class="quick"><button class="text-btn" id="all">Select all 7 nights</button><button class="text-btn" id="clearTech">Clear technician</button></div><p class="hint">Use the date on which the overnight stay begins. A return date is not a qualifying night unless the technician stays overnight again.</p></section>
+<section class="panel"><div class="section-heading"><div><span class="step">3</span><h2>Per diem summary</h2></div><span class="live-badge">LIVE</span></div><div id="rows" class="summary-rows"></div><div class="grand-total"><span>Weekly total<small id="count">0 technician-nights</small></span><strong id="total">$0.00</strong></div><textarea id="report" readonly aria-label="Payroll summary text"></textarea><div class="actions"><button class="secondary-btn" id="share">Share</button><button class="primary-btn" id="copy">Copy summary</button></div><button class="save-btn" id="save">Save to report history</button></section>
+<details class="panel history-panel"><summary><span>Saved per diem reports</span><b id="historyCount">0</b></summary><div id="history" class="history-list"></div></details><p class="notice">International travel entries and saved reports are separate from on-call payroll. Data stays in this browser when local storage is available.</p>
+</main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="per-diem.js"></script></body></html>
