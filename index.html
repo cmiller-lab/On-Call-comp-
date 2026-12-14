@@ -10,6 +10,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   <link rel="stylesheet" href="styles.css">
+  <style>.payroll-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#fff;border:1px solid #dfe7ee;border-radius:13px;margin:5px 0 14px}.payroll-tabs a{display:block;padding:12px 5px;text-align:center;border-radius:9px;font-size:.82rem;font-weight:800;color:#102a43;text-decoration:none}.payroll-tabs a[aria-current="page"]{background:#102a43;color:#fff}.payroll-tabs a:focus-visible{outline:3px solid #1677ff}</style>
 </head>
 <body>
   <header class="app-header">
@@ -23,6 +24,7 @@
   </header>
 
   <main>
+    <nav class="payroll-tabs" aria-label="Payroll calculator"><a href="index.html" aria-current="page">On-Call</a><a href="per-diem.html">International Per Diem</a></nav>
     <section class="week-bar" aria-label="Choose report week">
       <button class="nav-btn" id="prevWeek" aria-label="Previous week">‹</button>
       <button class="week-title" id="weekPicker" aria-label="Choose week">
