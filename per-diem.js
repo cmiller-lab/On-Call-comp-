@@ -12,7 +12,8 @@ function selections(i){return dates().filter(d=>(week()[i]||[]).includes(key(d))
 const short=d=>(d.getMonth()+1)+'/'+d.getDate();
 function range(){const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),end=add(start,6);return fmt(start)+(start.getFullYear()===end.getFullYear()?'':', '+start.getFullYear())+' – '+fmt(end)+', '+end.getFullYear()}
 function totalNights(){return NAMES.reduce((n,_,i)=>n+selections(i).length,0)}
-function report(){let lines=['International Travel Per Diem | '+range(),'Rate: $200.00 per night'];NAMES.forEach((name,i)=>{let ds=selections(i);if(ds.length)lines.push(name+': '+ds.map(short).join(', ')+' | '+ds.length+' night'+(ds.length===1?'':'s')+' | '+money(ds.length*RATE))});if(!totalNights())lines.push('No travel nights selected');lines.push('Total: '+totalNights()+' technician-night'+(totalNights()===1?'':'s')+' | '+money(totalNights()*RATE));return lines.join('\n')}
+function compactDates(ds){const groups=[];for(let i=0;i<ds.length;){let j=i;while(j+1<ds.length&&key(add(ds[j],1))===key(ds[j+1]))j++;groups.push(short(ds[i])+(j>i?'-'+short(ds[j]):''));i=j+1}return groups.join(', ')}
+function report(){const lines=['International Per Diem '+short(start)+'-'+short(add(start,6))];NAMES.forEach((name,i)=>{const ds=selections(i);if(ds.length)lines.push(name+' '+compactDates(ds)+' '+money(ds.length*RATE))});if(!totalNights())lines.push('No travel nights selected');return lines.join('\n')}
 function render(){
 $('range').textContent=range();$('next').disabled=key(start)>=key(lastWeek());$('techs').replaceChildren();
 NAMES.forEach((name,i)=>{const b=document.createElement('button');b.className='tech-btn';b.setAttribute('role','radio');b.setAttribute('aria-checked',i===active);const n=selections(i).length;b.innerHTML='<span>'+name+'<small>'+n+' night'+(n===1?'':'s')+'</small></span><b>'+money(n*RATE)+'</b>';b.onclick=()=>{active=i;render()};$('techs').append(b)});
